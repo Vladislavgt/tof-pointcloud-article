@@ -11,9 +11,9 @@
 ## Материалы
 
 - [Исходный HILO, DOI 10.5281/zenodo.15263380](https://zenodo.org/records/15263380). Набор опубликован на условиях [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-- [HILO_extended_inputs.zip](https://github.com/Vladislavgt/tof-pointcloud-article/releases/download/hilo-article-v1.0/HILO_extended_inputs.zip) — использованный срез RGB-D, параметров камер, поз, пространственных преобразований и эталонных моделей.
-- [HILO_publication_reproduction_audited.zip](https://github.com/Vladislavgt/tof-pointcloud-article/releases/download/hilo-article-v1.0/HILO_publication_reproduction_audited.zip) — манифест наблюдений, маски, карточки контроля разметки, сохранённые оценки, диагностические таблицы, скрипты и инструкции офлайн-повтора.
-- [HILO_article_final.pdf](https://github.com/Vladislavgt/tof-pointcloud-article/releases/download/hilo-article-v1.0/HILO_article_final.pdf) — проверенный PDF статьи. [SHA256SUMS.txt](https://github.com/Vladislavgt/tof-pointcloud-article/releases/download/hilo-article-v1.0/SHA256SUMS.txt) содержит контрольные суммы файлов релиза.
+- [HILO_extended_inputs.zip](https://github.com/Vladislavgt/tof-pointcloud-article/releases/download/hilo-article-v1.1/HILO_extended_inputs.zip) — использованный срез RGB-D, параметров камер, поз, пространственных преобразований и эталонных моделей.
+- [HILO_publication_reproduction_audited.zip](https://github.com/Vladislavgt/tof-pointcloud-article/releases/download/hilo-article-v1.1/HILO_publication_reproduction_audited.zip) — манифест наблюдений, маски, карточки контроля разметки, сохранённые оценки, диагностические таблицы, скрипты и инструкции офлайн-повтора.
+- [HILO_article_final.pdf](https://github.com/Vladislavgt/tof-pointcloud-article/releases/download/hilo-article-v1.1/HILO_article_final.pdf) — PDF статьи. [SHA256SUMS.txt](https://github.com/Vladislavgt/tof-pointcloud-article/releases/download/hilo-article-v1.1/SHA256SUMS.txt) содержит контрольные суммы файлов релиза.
 
 Инструкция повторного расчёта находится в REPRODUCIBILITY.md внутри архива воспроизведения. Поле seconds_from_card в журнале измеряет интервал от формирования карточки до её утверждения. Карточки формировались пакетами, поэтому интервалы пересекаются. Их сумма не является продолжительностью ручной разметки.
 
