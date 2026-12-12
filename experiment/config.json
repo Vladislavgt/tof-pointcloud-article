@@ -1,0 +1,50 @@
+{
+  "primaryFrameOrder": [
+    0,
+    2,
+    4
+  ],
+  "maxGroupsPerObject": 3,
+  "baseMinPoints": 500,
+  "baseK": 12,
+  "baseMaxMeanNeighborMm": 4,
+  "aboveLocalTableMm": 12,
+  "fpHeightBins": [
+    -1,
+    0
+  ],
+  "fpHeightBinWidthMm": 10,
+  "fpNearMm": [
+    4,
+    25
+  ],
+  "fpFarMm": [
+    45,
+    90
+  ],
+  "levels": [
+    0.005,
+    0.01,
+    0.02
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "pcaRadialKeepQuantile": 0.9,
+  "estimatorQuantiles": [
+    0.01,
+    0.99
+  ],
+  "registrationGateMm": 12,
+  "holdout": "H416",
+  "selection": "Metadata label contains separate word box or carton; chronological group order; visually box-like, distinguishable silhouette with at least two visible faces, verified reference scan, >=500 usable points, no result-based rejection. One first eligible frame per distinct object."
+}

@@ -178,8 +178,8 @@ def write_tex(out, summary):
     for row in summary:
         if row["level"] != "0.01":
             continue
-        axes = {"hull": "Прямоугольник", "pca": "PCA"}[row["axes"]]
-        extent = {"full": "Размах", "q01_q99": r"$P_1$--$P_{99}$"}[row["extent"]]
+        axes = {"hull": "Стороны", "pca": "Главные оси"}[row["axes"]]
+        extent = {"full": "Размах", "q01_q99": "Квантили"}[row["extent"]]
         values = [rf"\({number(row[field])}\)" for field in METRICS[:4]]
         delta = row[METRICS[-1]]
         values.append(rf"\({'+' if delta > 0 else ''}{number(delta)}\)")

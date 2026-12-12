@@ -1,0 +1,88 @@
+{
+  "historical_core_used": {
+    "baseMinPoints": 500,
+    "baseK": 12,
+    "baseMaxMeanNeighborMm": 4,
+    "aboveLocalTableMm": 12,
+    "fpHeightBins": [
+      -1,
+      0
+    ],
+    "fpHeightBinWidthMm": 10,
+    "fpNearMm": [
+      4,
+      25
+    ],
+    "fpFarMm": [
+      45,
+      90
+    ],
+    "levels": [
+      0.005,
+      0.01,
+      0.02
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "pcaRadialKeepQuantile": 0.9,
+    "estimatorQuantiles": [
+      0.01,
+      0.99
+    ]
+  },
+  "legacy_not_used_for_expanded_selection": {
+    "primaryFrameOrder": [
+      0,
+      2,
+      4
+    ],
+    "maxGroupsPerObject": 3,
+    "registrationGateMm": 12,
+    "holdout": "H416",
+    "selection": "Metadata label contains separate word box or carton; chronological group order; visually box-like, distinguishable silhouette with at least two visible faces, verified reference scan, >=500 usable points, no result-based rejection. One first eligible frame per distinct object."
+  },
+  "fixed_implementation_constants": {
+    "tableRingIter": [
+      4,
+      26
+    ],
+    "tableReferenceBandMm": 25,
+    "tableMinimumValidPixels": 100,
+    "componentConnectivity": 4,
+    "fpContourExpansionPixels": 3,
+    "fnInnerMarginFractionPerSide": 0.2
+  },
+  "expanded_selection": {
+    "n_objects": 10,
+    "strict": 9,
+    "new_subset": 6,
+    "borderline": "F315",
+    "observations": 100,
+    "unique_rgbd": 86,
+    "scenes": 17,
+    "sampling_authority": "../final/observations_current.csv",
+    "geometry_screening": 236,
+    "F006": "../final/technical_pose_audit.json and ../final/technical_exclusions.csv"
+  },
+  "roles": {
+    "dimensions()": "reference from a separately scanned mesh placed in the scene; retained unchanged"
+  },
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.4.3",
+    "pandas": "3.0.1",
+    "scipy": "1.17.1",
+    "Pillow": "12.2.0",
+    "Matplotlib": "3.10.9"
+  }
+}
