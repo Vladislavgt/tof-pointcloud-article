@@ -23,8 +23,8 @@ def one(rows, **filters):
     return selected[0]
 
 
-def number(value):
-    return format(float(value), ".2f").replace(".", "{,}")
+def number(value, digits=1):
+    return format(float(value), f".{digits}f").replace(".", "{,}")
 
 
 def write_rows(out, filename, macro, rows):
@@ -54,8 +54,8 @@ def main():
         return one(diagnostic, cohort="strict", method=method, axes=axis, height="range",
                    condition=condition, level=level, metric=metric)
 
-    def spread(row, fields=("median", "minimum", "maximum")):
-        value, low, high = [number(row[field]) for field in fields]
+    def spread(row, fields=("median", "minimum", "maximum"), digits=1):
+        value, low, high = [number(row[field], digits) for field in fields]
         return rf"\shortstack[c]{{\({value}\)\\[-1pt]{{\scriptsize \([{low};\,{high}]\)}}}}"
 
     if args.percentages:
@@ -126,7 +126,8 @@ def main():
                 assert (row["n_objects"], row["n_observations"]) == (
                     "9", "90" if contrast == CONTRASTS[0] else "86"
                 )
-                cells.append(spread(row, ("median_mm", "min_mm", "max_mm")))
+                # Keep hundredths for the small signed contrasts (including -0.03 mm).
+                cells.append(spread(row, ("median_mm", "min_mm", "max_mm"), digits=2))
             comparisons.append([axis_label, label, *cells])
     write_rows(out, "paired_contrasts.tex", "PairedContrastRows", comparisons)
 
