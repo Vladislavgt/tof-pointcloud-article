@@ -15,10 +15,10 @@
   flow/.style={-{Latex[length=2.3mm,width=1.6mm]}, line width=0.55pt},
   truth/.style={box, fill=white, densely dashed}
 ]
-\node[box] (data) at (0,2.1) {\textbf{Данные HILO}\\ RGB, глубина, калибровка};
+\node[box] (data) at (0,2.1) {\textbf{Данные HILO}\\ Цвет, глубина, калибровка};
 \node[box] (mask) at (5.35,2.1) {\textbf{Выделение объекта}\\ Контур и маски исключения};
 \node[box] (cloud) at (10.7,2.1) {\textbf{Базовое облако \(P_0\)}\\ Обратная проекция и очистка};
-\node[box] (edit) at (10.7,0.53) {\textbf{Контролируемые FP/FN}\\ Парные облака с равным IoU};
+\node[box] (edit) at (10.7,0.53) {\textbf{Ошибки сегментации}\\ Равное перекрытие масок};
 \node[box] (estimate) at (5.35,0.53) {\textbf{Оценка габаритов}\\ Два набора осей, два диапазона};
 \node[box] (score) at (0,0.53) {\textbf{Расчёт погрешностей}\\ Сравнение с эталоном};
 \node[truth] (reference) at (5.35,-1.04) {\textbf{Эталонные габариты}\\ Размеры скана в системе стола};

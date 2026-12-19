@@ -177,9 +177,9 @@ def draw(path, ref, panels):
                    xticks=[-200, -100, 0, 100, 200], yticks=[-100, 0, 100])
             ax.tick_params(length=2.2, pad=2, labelsize=7.6, labelbottom=i == 1, labelleft=j == 0)
             if j == 0:
-                ax.set_ylabel(f"{level:.0%} FP   ·   y, мм".replace("%", " %"), labelpad=2)
+                ax.set_ylabel(f"{level:.0%} фона   ·   y, мм".replace("%", " %"), labelpad=2)
             if i == 0:
-                ax.set_title(("Полный размах", "Квантили", "Размах после SOR")[j], fontsize=9, pad=5)
+                ax.set_title(("Полный размах", "Квантили", "После фильтрации")[j], fontsize=9, pad=5)
             if i == 1:
                 ax.set_xlabel("x, мм", labelpad=1.2)
             label = f"{size[0]:.1f} × {size[1]:.1f}".replace(".", ",")
@@ -190,7 +190,7 @@ def draw(path, ref, panels):
     handles.extend(Line2D([], [], **style) for style in styles)
     a, b = np.ptp(ref, axis=0)
     reference = f"Эталон {a:.1f} × {b:.1f} мм".replace(".", ",")
-    fig.legend(handles, ["Облако до добавления FP", "Дальние FP", "Оценка L × W, мм", reference],
+    fig.legend(handles, ["Базовое облако", "Дальние точки фона", "Оценка L × W, мм", reference],
                loc="lower center", ncol=4, frameon=False, handlelength=2.1, handletextpad=.55,
                columnspacing=1.0, bbox_to_anchor=(.52, -.015))
     path.parent.mkdir(parents=True, exist_ok=True)

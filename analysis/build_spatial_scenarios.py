@@ -18,10 +18,10 @@ KEY = "C225__scene_03_s0_c1__arc0_image7"
 LEVEL = 0.01
 SEED = 0
 PANELS = (
-    ("fp_near", "(а) Ближние FP", False),
-    ("fp_far", "(б) Дальние FP", False),
-    ("fn_interior", "(в) Внутренние FN", True),
-    ("fn_edge", "(г) Краевые FN", True),
+    ("fp_near", "(а) Ближние точки фона", False),
+    ("fp_far", "(б) Дальние точки фона", False),
+    ("fn_interior", "(в) Внутренний пропуск", True),
+    ("fn_edge", "(г) Краевой пропуск", True),
 )
 
 

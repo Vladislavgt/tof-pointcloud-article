@@ -2,16 +2,16 @@
 
 ## Сборка рукописи
 
-В корне проекта выполните `tectonic article.tex`. Входные данные эксперимента для сборки не нужны. Готовые рисунки находятся в `figures`, строки таблиц 2–6 — в `tables`. Таблица 1 набрана в статье по `frozen/geometry/verified_plan/screening_all.csv` с округлением рёбер ограничивающего параллелепипеда скана до миллиметра. Эталоны измерений учитывают позу в сцене.
+В корне проекта выполните `tectonic article.tex`. Входные данные эксперимента для сборки не нужны. Готовые рисунки находятся в `figures`, строки таблиц II–VI — в `tables`. Таблица I набрана в статье по `frozen/geometry/verified_plan/screening_all.csv` с округлением рёбер ограничивающего параллелепипеда скана до миллиметра. Эталоны измерений учитывают позу в сцене.
 
 ## Данные и версии
 
-Для версии v1.4 используйте исходники тега [hilo-article-v1.4](https://github.com/Vladislavgt/tof-pointcloud-article/tree/hilo-article-v1.4) или каталог project в едином архиве.
+Для версии v1.5 используйте исходники тега [hilo-article-v1.5](https://github.com/Vladislavgt/tof-pointcloud-article/tree/hilo-article-v1.5) или каталог project в едином архиве. Ссылки в библиографии на выпуск v1.4 относятся к исходным результатам измерений.
 
 - [Набор HILO](https://zenodo.org/records/15263380), X. Song, M. Li, S. Banerjee, N. K. Banerjee, DOI 10.5281/zenodo.15263380, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Исходную съёмку выполнили создатели HILO.
-- [Выпуск v1.4](https://github.com/Vladislavgt/tof-pointcloud-article/releases/tag/hilo-article-v1.4) · [статья в PDF](https://github.com/Vladislavgt/tof-pointcloud-article/releases/download/hilo-article-v1.4/HILO_article_final.pdf) · [контрольные суммы SHA-256](https://github.com/Vladislavgt/tof-pointcloud-article/releases/download/hilo-article-v1.4/SHA256SUMS.txt).
-- [Срез исходных файлов](https://github.com/Vladislavgt/tof-pointcloud-article/releases/download/hilo-article-v1.4/HILO_extended_inputs.zip) содержит RGB, глубину, калибровку, позы, преобразования и сканы для 100 наблюдений. Метка DATA ниже означает каталог HILO_Dataset с HILO_Scenes и HILO_Objects. Полный HILO скачивать не требуется.
-- [Экспериментальная выборка и код v1.4](https://github.com/Vladislavgt/tof-pointcloud-article/releases/download/hilo-article-v1.4/HILO_publication_reproduction.zip) содержат контуры, маски, журналы, карточки, манифесты и сводки. Распакуйте архив в REPRO. Измерения, протокол и разметка сохранены из v1.2. В additional_analysis включены исходные таблицы, код и результаты анализа контрастов и разброса повторов.
+- [Выпуск v1.5](https://github.com/Vladislavgt/tof-pointcloud-article/releases/tag/hilo-article-v1.5) · [статья в PDF](https://github.com/Vladislavgt/tof-pointcloud-article/releases/download/hilo-article-v1.5/HILO_article_final.pdf) · [контрольные суммы SHA-256](https://github.com/Vladislavgt/tof-pointcloud-article/releases/download/hilo-article-v1.5/SHA256SUMS.txt).
+- [Срез исходных файлов](https://github.com/Vladislavgt/tof-pointcloud-article/releases/download/hilo-article-v1.5/HILO_extended_inputs.zip) содержит RGB, глубину, калибровку, позы, преобразования и сканы для 100 наблюдений. Метка DATA ниже означает каталог HILO_Dataset с HILO_Scenes и HILO_Objects. Полный HILO скачивать не требуется.
+- [Экспериментальная выборка и код v1.5](https://github.com/Vladislavgt/tof-pointcloud-article/releases/download/hilo-article-v1.5/HILO_publication_reproduction.zip) содержат контуры, маски, журналы, карточки, манифесты и сводки. Распакуйте архив в REPRO. Измерения, протокол и разметка сохранены из v1.2. В additional_analysis включены исходные таблицы, код и результаты анализа контрастов и разброса повторов.
 - Таблицы FN находятся в каталоге `fn_length` единого архива.
 
 Все команды ниже выполняются из корня проекта. Подставьте вместо имён каталогов фактические пути. Для повторения использовался Python 3.14.3. В отдельном окружении выполните `python -m pip install -r experiment/requirements.txt`. Для установки без сети добавьте `--no-index --find-links WHEELS` и укажите папку с заранее подготовленными пакетами.
@@ -23,16 +23,16 @@
     python -B analysis/build_review_tables.py --results REPRO/frozen/final --diagnostics CHECKS --sor REPRO --out OUT/tables --percentages OUT/relative_medians.csv --panel CHECKS/followup/constant_2pct_panel_all_levels.csv
     python -B analysis/build_fn_length_tables.py --results REPRO/frozen/final --out OUT/fn_length --tex-out OUT/tables
 
-Сравните четыре файла из OUT/tables с соответствующими файлами в `tables`. В таблицах 2, 3 и 5 погрешности округлены до десятых долей миллиметра. В таблице 4 сохранены сотые доли, чтобы различать малые знаковые эффекты, в частности −0,03 мм. В тексте относительные изменения округлены до целых процентов по исходным значениям. Точность записи не характеризует метрологическую точность сканов и камеры. В таблицах 2 и 4 приведены медиана и диапазон по предметам. Для таблицы 5 разность модулей ошибок длины вычисляется внутри пары «край минус внутренняя область», затем берутся медианы по повторам, наблюдениям и физическим объектам. CSV в OUT/fn_length охватывают все три уровня FN.
+Сравните четыре файла из OUT/tables с соответствующими файлами в `tables`. В таблицах II, III и V погрешности округлены до десятых долей миллиметра. В таблице IV сохранены сотые доли, чтобы различать малые знаковые эффекты, в частности −0,03 мм. В тексте относительные изменения округлены до целых процентов по исходным значениям. Точность записи не характеризует метрологическую точность сканов и камеры. В таблицах II и IV приведены медиана и диапазон по предметам. Для таблицы V разность модулей ошибок длины вычисляется внутри пары «край минус внутренняя область», затем берутся медианы по повторам, наблюдениям и физическим объектам. CSV в OUT/fn_length охватывают все три уровня FN.
 
 ## Модули контрастов и разброс повторов
 
-Для таблицы 6 выполните следующие команды в корне исходников. Выберите новый каталог для вывода.
+Для таблицы VI выполните следующие команды в корне исходников. Выберите новый каталог для вывода.
 
     python -B analysis/aggregate_contrasts.py --results REPRO/frozen/final --diagnostics CHECKS --out OUT/additional
     python -B analysis/check_contrasts.py --results REPRO/frozen/final --diagnostics CHECKS --tables OUT/additional
 
-Сравните `OUT/additional/repeat_spread.tex` с `tables/repeat_spread.tex`. Первый скрипт собирает парные сравнения по сохранённым CSV, второй независимо восстанавливает показатели из отдельных оценок. Срез входных CSV, скрипты, девять таблиц и исходник таблицы 6 находятся в `REPRO/additional_analysis`. Краткая инструкция приведена в `REPRO/additional_analysis/README.md`.
+Сравните `OUT/additional/repeat_spread.tex` с `tables/repeat_spread.tex`. Первый скрипт собирает парные сравнения по сохранённым CSV, второй независимо восстанавливает показатели из отдельных оценок. Срез входных CSV, скрипты, девять таблиц и исходник таблицы VI находятся в `REPRO/additional_analysis`. Краткая инструкция приведена в `REPRO/additional_analysis/README.md`.
 
 Контраст равен разности максимальных абсолютных погрешностей при дальних и ближних FP в одной паре. Для предмета i операция Tᵢ берёт медиану по десяти повторам каждого наблюдения, затем медиану по наблюдениям предмета. В `fp_objects.csv` сохранены знаковый контраст Dᵢ = Tᵢ(Δ), исходный показатель Bᵢ = |Dᵢ| и дополнительный Aᵢ = Tᵢ(|Δ|). В `fp_summary.csv` по каждому показателю берётся отдельная медиана по предметам. Модуль групповой знаковой медианы записан отдельно. В `repeats_summary.csv` величина within_iqr_mm получена из межквартильных размахов десяти повторов внутри наблюдений, а between_iqr_mm характеризует разброс между предметами. Для F315 межобъектный разброс не определён.
 

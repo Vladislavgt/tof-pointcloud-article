@@ -54,7 +54,7 @@ def main():
     image_axes = [fig.add_subplot(grid[0, i]) for i in range(3)]
     cloud_ax = fig.add_subplot(grid[0, 3], projection="3d", proj_type="ortho")
     for i, title in enumerate((
-        "(а) RGB", "(б) Карта глубины", "(в) Итоговая маска", "(г) Очищенное облако",
+        "(а) Цветной кадр", "(б) Карта глубины", "(в) Итоговая маска", "(г) Очищенное облако",
     )):
         panel = grid[0, i].get_position(fig)
         fig.text((panel.x0 + panel.x1) / 2, .949, title, ha="center", va="center",
