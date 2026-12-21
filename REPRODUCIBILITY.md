@@ -6,15 +6,42 @@
 
 ## Данные и версии
 
-Для версии v1.5 используйте исходники тега [hilo-article-v1.5](https://github.com/Vladislavgt/tof-pointcloud-article/tree/hilo-article-v1.5) или каталог project в едином архиве. Ссылки в библиографии на выпуск v1.4 относятся к исходным результатам измерений.
+Для сборки статьи v1.6 используйте исходники тега [hilo-article-v1.6](https://github.com/Vladislavgt/tof-pointcloud-article/tree/hilo-article-v1.6) или каталог project в едином архиве. Ссылки в библиографии на выпуск v1.4 относятся к исходным результатам измерений.
 
 - [Набор HILO](https://zenodo.org/records/15263380), X. Song, M. Li, S. Banerjee, N. K. Banerjee, DOI 10.5281/zenodo.15263380, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Исходную съёмку выполнили создатели HILO.
-- [Выпуск v1.5](https://github.com/Vladislavgt/tof-pointcloud-article/releases/tag/hilo-article-v1.5) · [статья в PDF](https://github.com/Vladislavgt/tof-pointcloud-article/releases/download/hilo-article-v1.5/HILO_article_final.pdf) · [контрольные суммы SHA-256](https://github.com/Vladislavgt/tof-pointcloud-article/releases/download/hilo-article-v1.5/SHA256SUMS.txt).
-- [Срез исходных файлов](https://github.com/Vladislavgt/tof-pointcloud-article/releases/download/hilo-article-v1.5/HILO_extended_inputs.zip) содержит RGB, глубину, калибровку, позы, преобразования и сканы для 100 наблюдений. Метка DATA ниже означает каталог HILO_Dataset с HILO_Scenes и HILO_Objects. Полный HILO скачивать не требуется.
-- [Экспериментальная выборка и код v1.5](https://github.com/Vladislavgt/tof-pointcloud-article/releases/download/hilo-article-v1.5/HILO_publication_reproduction.zip) содержат контуры, маски, журналы, карточки, манифесты и сводки. Распакуйте архив в REPRO. Измерения, протокол и разметка сохранены из v1.2. В additional_analysis включены исходные таблицы, код и результаты анализа контрастов и разброса повторов.
+- [Выпуск v1.6](https://github.com/Vladislavgt/tof-pointcloud-article/releases/tag/hilo-article-v1.6) · [статья в PDF](https://github.com/Vladislavgt/tof-pointcloud-article/releases/download/hilo-article-v1.6/HILO_article_final.pdf) · [контрольные суммы SHA-256](https://github.com/Vladislavgt/tof-pointcloud-article/releases/download/hilo-article-v1.6/SHA256SUMS.txt).
+- [Срез исходных файлов](https://github.com/Vladislavgt/tof-pointcloud-article/releases/download/hilo-article-v1.6/HILO_extended_inputs.zip) содержит RGB, глубину, калибровку, позы, преобразования и сканы для 100 наблюдений. Метка DATA ниже означает каталог HILO_Dataset с HILO_Scenes и HILO_Objects. Полный HILO скачивать не требуется.
+- [Экспериментальная выборка и код v1.6](https://github.com/Vladislavgt/tof-pointcloud-article/releases/download/hilo-article-v1.6/HILO_publication_reproduction.zip) содержат контуры, маски, журналы, карточки, манифесты и сводки. Распакуйте архив в REPRO. Измерения, протокол и разметка сохранены из v1.2. В additional_analysis включены исходные таблицы, код и результаты анализа контрастов и разброса повторов.
 - Таблицы FN находятся в каталоге `fn_length` единого архива.
 
 Все команды ниже выполняются из корня проекта. Подставьте вместо имён каталогов фактические пути. Для повторения использовался Python 3.14.3. В отдельном окружении выполните `python -m pip install -r experiment/requirements.txt`. Для установки без сети добавьте `--no-index --find-links WHEELS` и укажите папку с заранее подготовленными пакетами.
+
+## Происхождение данных и состав выборки
+
+Исходные цветные изображения, карты глубины, параметры камер, пространственные преобразования и трёхмерные сканы получены от создателей HILO [10]. Отдельный входной архив содержит срез этих данных. Для исследования отобраны предметы и ракурсы, подготовлена разметка и заданы правила внесения ошибок. Производный набор [12] опубликован внутри [комплекта воспроизведения v1.4](https://github.com/Vladislavgt/tof-pointcloud-article/releases/download/hilo-article-v1.4/HILO_publication_reproduction.zip). Каталог `frozen` в выпусках v1.4–v1.6 совпадает побайтно.
+
+Пути в таблице указаны от корня распакованного архива REPRO.
+
+| Материал | Где проверить |
+|---|---|
+| Геометрические признаки и решения по 236 сканам | `frozen/geometry/verified_plan/screening_all.csv` |
+| 100 наблюдений десяти физических объектов на 86 уникальных кадрах из 17 сцен | `frozen/final/observations_current.csv`. Ключ наблюдения состоит из предмета, сцены и кадра. Один кадр может содержать несколько исследуемых объектов |
+| Контуры и исключения | `frozen/final/annotation_snapshot/`. В каждой из 100 записей есть контур `polygon`. В четырёх записях поле `holes` содержит по одному полигону исключения. Из полигонов при обработке формируются маски исключаемых областей |
+| Очищенные базовые маски и карточки для визуальной проверки | `frozen/final/masks/` и `frozen/HILO_extended/review_cards/`, по 100 файлов |
+| Журнал разметки, исключения кадров и технические исключения | `frozen/final/annotation_journal.csv`, `frozen/final/exclusions.csv`, `frozen/final/technical_exclusions.csv` |
+| 37 072 оценки и 23 520 пар основных сценариев | `frozen/final/raw.csv` и `frozen/final/pairs.csv`. Сводки по предметам и группам приведены в `by_object.csv` и `summary.csv`. Файл `observations.csv` содержит ранний план, статус разметки проверяйте по `observations_current.csv` |
+
+Метки источника различают 88 новых контуров, семь повторно проверенных пробных и пять архивных. Автор дополнительно проверил наложения итоговых масок всех 100 наблюдений на цветные изображения и карты высот. Это визуальная проверка. Независимая разметка для количественного сравнения масок в данном протоколе не использовалась.
+
+## Программная реализация протокола
+
+Пути ниже указаны от корня исходников статьи [13]. Для исследования разработаны правила построения пар и их программная реализация. Метод главных компонент, выпуклая оболочка, оценивание по квантилям и статистическая фильтрация выбросов применены как известные методы.
+
+- `experiment/hilo.py` формирует ключ наблюдения и проверяет уникальность записей.
+- В `experiment/protocol_core.py` функции `prepare` и `sample` определяют базовое облако и зоны внесения ошибок. В паре изменяется одно и то же число точек. Для ближнего и дальнего фона совпадают количества точек в каждой полосе высоты. Значения высоты внутри полосы могут различаться. Для пропусков случайная внутренняя выборка сопоставляется с фиксированной краевой. Маски сценариев задаются индексами изменённых пикселей относительно базовой маски и восстанавливаются по конфигурации и номеру повтора. Отдельные изображения всех изменённых масок не требуются.
+- В `experiment/extra.py` функции `measure` и `paired` проверяют число точек, высотные квоты и равенство коэффициентов перекрытия каждой пары с исходной маской по формуле (3). Для добавления фона вычисляется разность максимальных абсолютных погрешностей, для пропусков — разность знаковых погрешностей длины по формуле (7). Отсутствующие пары фиксируются отдельно.
+- В том же модуле `observation_stats`, `object_stats` и `summary` последовательно вычисляют медианы по повторам, наблюдениям и физическим объектам. Шесть новых объектов входят в строгую девятку. Пограничный F315 рассматривается отдельно.
+- `experiment/reproduce_main.py` воспроизводит основную серию и проверяет совпадение результатов. `experiment/sor_clean.py` выполняет отдельную проверку статистической фильтрации на базовых масках. `analysis/aggregate_contrasts.py` и `analysis/check_contrasts.py` собирают и проверяют показатели таблицы VI по сохранённым результатам.
 
 ## Проверка таблиц без пересчёта измерений
 
